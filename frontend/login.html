@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Apex Data Input</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page center-page">
+    <form class="card login-card" id="loginForm" autocomplete="off" novalidate>
+      <div class="badge"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h2>Apex Data Input</h2>
+      <p class="lead">Sign in to continue</p>
+
+      <div class="field">
+        <label for="username">Login name</label>
+        <input class="input" id="username" name="username" required autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input class="input" id="password" name="password" type="password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" id="pwToggle">Show</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="department">Department</label>
+        <select class="input" id="department" name="department" required>
+          <option value="">Loading...</option>
+        </select>
+      </div>
+
+      <p class="form-error" id="error" role="alert"></p>
+      <button class="btn" id="submit" type="submit">Login</button>
+      <a class="back-link" href="index.html">&larr; Back to home</a>
+    </form>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

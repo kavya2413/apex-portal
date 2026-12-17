@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Data Input - Documents</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">Apex <span>Data Input</span></div>
+      <div class="who">
+        <span class="chip" id="chipUser"></span>
+        <span class="chip" id="chipDept"></span>
+        <a class="btn ghost small" href="index.html">Home</a>
+        <button class="btn ghost small" id="btnPw">Change password</button>
+        <button class="btn danger small" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Upload -->
+      <section class="panel card">
+        <h3>Upload a Word document</h3>
+        <p class="hint">Upload a .docx file. After uploading you can edit it online, save the changes and download it again as Word.</p>
+        <label class="drop" id="drop" for="fileInput">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <strong>Click to choose a file or drag it here</strong>
+          <small>Word .docx only, up to 10 MB</small>
+        </label>
+        <input type="file" id="fileInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+        <div class="upload-row">
+          <span class="picked" id="picked">No file chosen</span>
+          <select class="input" id="uploadDept" hidden></select>
+          <button class="btn" id="btnUpload" disabled>Upload</button>
+        </div>
+      </section>
+
+      <!-- Documents -->
+      <section class="panel card">
+        <h3>Documents</h3>
+        <p class="hint" id="docHint"></p>
+        <div class="table-wrap">
+          <table class="list">
+            <thead><tr><th>Title</th><th>Department</th><th>Uploaded by</th><th>Last updated</th><th></th></tr></thead>
+            <tbody id="docRows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="docEmpty" hidden>No documents yet. Upload your first Word file above.</p>
+      </section>
+
+      <!-- Admin only -->
+      <section class="panel card" id="adminPanel" hidden>
+        <h3>Admin: manage users</h3>
+        <p class="hint">New users get the default password <b>bel@123</b> unless you type a different one. Leave the password empty to use the default.</p>
+        <form class="row-form" id="userForm" autocomplete="off">
+          <div class="field"><label>Login name</label><input class="input" name="username" required></div>
+          <div class="field"><label>Department</label><select class="input" name="department_id" id="newUserDept" required></select></div>
+          <div class="field"><label>Password (optional)</label><input class="input" name="password" type="text" placeholder="default: bel@123"></div>
+          <button class="btn" type="submit">Add user</button>
+        </form>
+        <div class="table-wrap">
+          <table class="list">
+            <thead><tr><th>Login name</th><th>Role</th><th>Department</th><th></th></tr></thead>
+            <tbody id="userRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Online editor -->
+  <div class="editor" id="editor" role="dialog" aria-modal="true" aria-label="Document editor">
+    <div class="ed-head">
+      <input class="input ed-title" id="edTitle" maxlength="100" aria-label="Document title">
+      <span class="ed-status" id="edStatus">Saved</span>
+      <button class="btn small" id="edSave">Save</button>
+      <button class="btn ghost small" id="edDownload">Download .docx</button>
+      <button class="btn ghost small" id="edClose">Close</button>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <select data-block aria-label="Text style">
+        <option value="p">Paragraph</option><option value="h1">Heading 1</option>
+        <option value="h2">Heading 2</option><option value="h3">Heading 3</option>
+      </select>
+      <span class="sep"></span>
+      <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+      <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+      <button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <span class="sep"></span>
+      <button data-cmd="insertUnorderedList" title="Bullet list">&bull; List</button>
+      <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+      <span class="sep"></span>
+      <button data-cmd="justifyLeft" title="Align left">Left</button>
+      <button data-cmd="justifyCenter" title="Center">Center</button>
+      <button data-cmd="justifyRight" title="Align right">Right</button>
+      <span class="sep"></span>
+      <button data-act="table" title="Insert table">Table</button>
+      <button data-act="link" title="Insert link">Link</button>
+      <button data-cmd="undo" title="Undo">Undo</button>
+      <button data-cmd="redo" title="Redo">Redo</button>
+    </div>
+    <div class="paper-scroll"><div class="paper" id="paper" contenteditable="true" spellcheck="true"></div></div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
